@@ -7,9 +7,9 @@
 
 ## 1. Навигация и аудит контекста (`context-init`)
 
-- Карта подсистем и код модулей извлекаются через MCP `context-init` (`context_get_subsystems`, `context_get_subsystem`, `context_pack(id, compress=true)`, `context_check`).
-- Без MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress` и `rtk context-init check --compact`.
-- После структурных изменений файлов запустите `rtk context-init update` и закоммитьте `.context-init/knowledge/`.
+- Карта подсистем и код модулей извлекаются через MCP `context-init` (`context_get_subsystems`, `context_get_subsystem`, `context_pack(id, compress=true)`).
+- Без MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress`.
+- База `.context-init/` строится локально хуком при старте сессии, в Git не хранится; перестроить — `rtk sync-knowledge`.
 - Актуальный список задач автоматизации смотрите через `mise tasks` (источник — [`mise.toml`](file:///home/gidragir/projects/dotfiles/mise.toml)).
 
 ---
@@ -58,7 +58,7 @@
 
 ## 🗺 Архитектурная карта и навигация (OpenViking L0-L2)
 
-Проект `dotfiles` описан трехуровневой базой знаний context-init (L0-L2), которая лежит в `.context-init/knowledge/` и коммитится вместе с кодом. Людям можно читать её напрямую; агентам — предпочитать MCP/`pack` ниже: это компактнее и учитывает бюджет токенов. После структурных изменений запустите `context-init update` и закоммитьте изменения базы в том же PR.
+Проект `dotfiles` описан трехуровневой базой знаний context-init (L0-L2), которая лежит в `.context-init/knowledge/`, строится локально хуком при старте сессии, в Git не хранится; перестроить — `rtk sync-knowledge`. Людям можно читать её напрямую; агентам — предпочитать MCP/`pack` ниже: это компактнее и учитывает бюджет токенов.
 
 ### ⚡ MCP-First Protocol (context-init)
 
@@ -68,11 +68,10 @@
 2. `context_get_subsystem(subsystem_id)` — компактная L1-карточка подсистемы.
 3. `context_pack(subsystem_id, mode="toc")` — символы со строками; `context_pack(subsystem_id, compress=true)` — AST-сжатый код (`style="compact"` по умолчанию).
 4. `context_pack(subsystem_id, files=["<file>"], compress=false)` — точный код нужных файлов.
-5. `context_check` — проверка архитектурного дрейфа перед сдачей задачи.
 
 Ответ с `truncated: true` — повторите вызов с `cursor` из футера или сузьте `files`.
 
-Без доступа к MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress --max-lines 200` (`--toc`, `--files <f> --no-compress`, `--cursor "cur_..."`) и `rtk context-init check --compact`.
+Без доступа к MCP (субагенты, скрипты): `rtk context-init pack <subsystem_id> --compress --max-lines 200` (`--toc`, `--files <f> --no-compress`, `--cursor "cur_..."`).
 
 ### 📦 Доступные подсистемы:
 - `docs` (Docs) — Модуль и компоненты директории `docs` (7 файлов)
