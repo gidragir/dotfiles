@@ -53,3 +53,6 @@ home/dot_cargo/config.toml*
 home/dot_config/mise/
 home/dot_config/k3d/
 
+
+# context-init knowledge base: built locally by the SessionStart hook
+/.context-init/
